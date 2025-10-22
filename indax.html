@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Auto Scrolling Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0e0e0e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .gallery-container {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            padding: 30px 0;
+        }
+
+        .scroll-row {
+            display: flex;
+            width: max-content;
+            gap: 20px;
+            animation: scrollLeft 30s linear infinite;
+        }
+
+        .scroll-row img {
+            width: clamp(120px, 20vw, 300px);
+            /* Auto adjust between mobile & desktop */
+            height: auto;
+            border-radius: 14px;
+            object-fit: cover;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .scroll-row img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes scrollLeft {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Mobile, Tablet, Laptop responsiveness */
+        @media (max-width: 1024px) {
+            .scroll-row {
+                gap: 15px;
+                animation-duration: 28s;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .scroll-row {
+                gap: 12px;
+                animation-duration: 26s;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .scroll-row {
+                gap: 10px;
+                animation-duration: 24s;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="gallery-container">
+        <div class="scroll-row">
+            <!-- Duplicate images for seamless loop -->
+            <img src="https://picsum.photos/400/300?random=1" alt="">
+            <img src="https://picsum.photos/400/300?random=2" alt="">
+            <img src="https://picsum.photos/400/300?random=3" alt="">
+            <img src="https://picsum.photos/400/300?random=4" alt="">
+            <img src="https://picsum.photos/400/300?random=5" alt="">
+            <img src="https://picsum.photos/400/300?random=6" alt="">
+            <img src="https://picsum.photos/400/300?random=1" alt="">
+            <img src="https://picsum.photos/400/300?random=2" alt="">
+            <img src="https://picsum.photos/400/300?random=3" alt="">
+            <img src="https://picsum.photos/400/300?random=4" alt="">
+            <img src="https://picsum.photos/400/300?random=5" alt="">
+            <img src="https://picsum.photos/400/300?random=6" alt="">
+        </div>
+    </div>
+
+</body>
+
+</html>
